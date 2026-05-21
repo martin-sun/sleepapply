@@ -1,0 +1,51 @@
+# AI Auto Job Hunter - Settings
+
+# Target Job Search Configurations
+search_preferences:
+  keywords:
+    - "Full Stack Engineer"
+    - "Backend Engineer"
+    - "AI Engineer"
+    - "Python Developer"
+  locations:
+    - "Canada"
+    - "Remote"
+    - "Saskatoon"
+  salary_min_cad: 120000
+  job_types:
+    - "Full-time"
+    - "Contract"
+
+# LLM Configurations
+llm:
+  provider: "kimi"                  # Options: kimi, gemini, openai, anthropic, ollama
+  model: "kimi-k2.6"                # Kimi coding model
+  fallback_provider: "gemini"       # Fallback LLM provider if primary fails
+  fallback_model: "gemini-2.5-flash"
+  temperature: 0.1
+
+# Application Agent Configurations
+applier:
+  human_in_the_loop: true            # CRITICAL: Pause right before submitting for manual review
+  match_score_threshold: 75          # Minimum fit score (0-100) to auto-apply or queue
+  stealth_mode: true
+  chrome_profile_path: "/Users/woohelps/Library/Application Support/Google/Chrome" # Path to local Chrome user data dir
+
+# Database & Storage
+data_storage:
+  type: "sqlite"                     # Options: sqlite, json
+  sqlite_path: "data/jobs.db"
+
+# Logging Configurations
+logging:
+  level: "INFO"                     # DEBUG, INFO, WARNING, ERROR
+  log_to_file: true
+  log_file_path: "data/logs/job_hunter.log"
+
+# Paths configuration
+paths:
+  resume_original: "/Users/woohelps/Downloads/martin-sun-resume.pdf"
+  profile_parsed: "config/profile.json"
+  resume_output_dir: "data/resumes"
+  jobs_db_path: "data/jobs/jobs.json"
+
